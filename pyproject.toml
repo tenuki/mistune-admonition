@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mistune-admonition"
+description = "Admonition plugin for mistune, analogous to the admonition extension of Python-Markdown"
+authors = [{name = "tenuki"}]
+readme = "README.md"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = ["mistune>=3.2.1,<4"]
+dynamic = ["version"]
+keywords = ["markdown", "mistune", "admonition", "callout", "plugin"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Text Processing :: Markup :: HTML",
+    "Topic :: Text Processing :: Markup :: Markdown",
+    "Typing :: Typed",
+]
+
+[dependency-groups]
+test = ["markdown>=3.11.5", "pytest"]
+lint = ["mypy", "ruff"]
+dev = [{include-group = "test"}, {include-group = "lint"}]
+
+[tool.setuptools.dynamic]
+version = {attr = "mistune_admonition.__version__"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+mistune_admonition = ["py.typed"]
+
+[tool.pytest.ini_options]
+# mistune-toc is only needed by tests/test_integration.py, which is skipped without it
+pythonpath = ["src", "../mistune-toc/src"]
+testpaths = ["tests"]
+filterwarnings = ["error"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+# typing.List and the like, as in mistune
+ignore = ["UP006", "UP007", "UP013", "UP032", "UP035", "UP045"]
+
+[tool.mypy]
+strict = true
+python_version = "3.11"
+files = ["src/mistune_admonition"]
